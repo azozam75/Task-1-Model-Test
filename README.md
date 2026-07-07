@@ -1,3 +1,4 @@
+
 # Image Recognition Model Using Google Teachable Machine
 
 This repository documents the complete workflow for training an image recognition model with Teachable Machine by Google, exporting it in TensorFlow (Keras) format, and performing predictions with a Python script. The model classifies input images into two classes: **dog** and **cat**.
@@ -43,7 +44,7 @@ This repository documents the complete workflow for training an image recognitio
 
 The following screenshot shows the Teachable Machine project with the two trained classes and the export dialog with the Keras format selected:
 
-![Teachable Machine project and Keras export dialog](teachable_machine.png)
+<img width="2535" height="1277" alt="teachable_machine" src="https://github.com/user-attachments/assets/6b854a4d-e318-4975-ad63-fb9f7040a0e7" />
 
 ---
 
@@ -137,7 +138,7 @@ Confidence Score: 0.9879181
 
 The following screenshot shows the script execution and the prediction output:
 
-![Script execution and prediction output](prediction_output.png)
+<img width="2557" height="1380" alt="prediction_output" src="https://github.com/user-attachments/assets/2a4b2c1b-309e-4c55-b25c-8f849caca33b" />
 
 ---
 
