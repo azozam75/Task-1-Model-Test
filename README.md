@@ -1,12 +1,10 @@
-# Image Recognition Model — Google Teachable Machine 🐶🐱
+# Image Recognition Model Using Google Teachable Machine
 
-**SmartMethods AI Training — Task: Train an image recognition model, export it in Keras format, and predict with Python.**
-
-This project trains an image classification model with **two classes (Dog / Cat)** using **Teachable Machine by Google**, exports it in **TensorFlow → Keras** format, and uses a **Python script** to load the model, accept an input image, and predict its class with a confidence score.
+This repository documents the complete workflow for training an image recognition model with Teachable Machine by Google, exporting it in TensorFlow (Keras) format, and performing predictions with a Python script. The model classifies input images into two classes: **dog** and **cat**.
 
 ---
 
-## 📁 Repository Contents
+## Repository Contents
 
 | File | Description |
 |------|-------------|
@@ -15,28 +13,27 @@ This project trains an image classification model with **two classes (Dog / Cat)
 | `labels.txt` | The class labels (`0 dog`, `1 cat`) |
 | `cat.jpg`, `dog.jpg` | Test images used as input for the prediction script |
 | `Train/` | Sample images used to train the model |
+| `teachable_machine.png` | Screenshot of the Teachable Machine project and export dialog |
+| `prediction_output.png` | Screenshot of the script execution and prediction output |
 
 ---
 
-## 🧠 Step 1 — Training the Model with Teachable Machine
+## Step 1: Training the Model with Teachable Machine
 
-1. Opened [Teachable Machine](https://teachablemachine.withgoogle.com/) and created a **New Image Project → Standard image model**.
-2. Created **two classes**: `dog` and `cat`.
-3. Uploaded training images for each class (sample images are included in the `Train/` folder).
-4. Clicked **Train Model** and waited for training to finish.
-5. **Evaluated the model** using the live **Preview** panel by testing it with new images it had not seen before — the model correctly distinguished dogs from cats.
-
-<!-- ⬇️ 📸 UPLOAD YOUR TEACHABLE MACHINE SCREENSHOT HERE — replace the image path below ⬇️ -->
-![Teachable Machine — training and evaluating the model](PUT-TEACHABLE-MACHINE-SCREENSHOT-HERE.png)
+1. A new **Image Project** (Standard image model) was created on [Teachable Machine](https://teachablemachine.withgoogle.com/).
+2. Two classes were defined: `dog` and `cat`.
+3. Sample images were uploaded for each class (the images are included in the `Train/` directory).
+4. The model was trained using the **Train Model** option.
+5. The model was evaluated in the **Preview** panel using images that were not part of the training set; it distinguished the two classes correctly.
 
 ---
 
-## 📦 Step 2 — Exporting the Model (TensorFlow → Keras)
+## Step 2: Exporting the Model in TensorFlow (Keras) Format
 
-1. Clicked **Export Model** in Teachable Machine.
-2. Selected the **TensorFlow** tab → chose **Keras** format.
-3. Clicked **Download my model**, which produced a `.zip` containing:
-   - `keras_model.h5` — the trained model weights and architecture.
+1. The **Export Model** option was selected.
+2. Under the **TensorFlow** tab, the **Keras** conversion type was chosen.
+3. **Download my model** produced an archive containing:
+   - `keras_model.h5` — the trained model architecture and weights.
    - `labels.txt` — the class names:
 
 ```
@@ -44,9 +41,13 @@ This project trains an image classification model with **two classes (Dog / Cat)
 1 cat
 ```
 
+The following screenshot shows the Teachable Machine project with the two trained classes and the export dialog with the Keras format selected:
+
+![Teachable Machine project and Keras export dialog](teachable_machine.png)
+
 ---
 
-## 🐍 Step 3 — The Python Prediction Script
+## Step 3: The Python Prediction Script
 
 ### Requirements
 
@@ -103,50 +104,49 @@ for image_path in image_paths:
     print("Confidence Score:", confidence_score)
 ```
 
-### How the script works — step by step
+### How the script works
 
-1. **Load the model** — `load_model("keras_Model.h5", compile=False)` loads the exported Teachable Machine model (`compile=False` because we only need inference, not training).
-2. **Load the labels** — reads `labels.txt` into a list, so prediction index `0` maps to `dog` and `1` maps to `cat`.
-3. **Prepare the input array** — the model expects a batch of shape `(1, 224, 224, 3)`: one RGB image of 224×224 pixels.
-4. **Preprocess each image**:
-   - Open it and convert to RGB.
-   - Resize/center-crop it to **224×224** with high-quality LANCZOS resampling.
-   - **Normalize** pixel values from `[0, 255]` to `[-1, 1]` — the same normalization Teachable Machine used during training.
-5. **Predict** — `model.predict(data)` returns a probability for each class; `np.argmax` picks the class with the highest probability.
-6. **Print the result** — the predicted class name and its confidence score.
+1. **Loading the model** — `load_model("keras_Model.h5", compile=False)` loads the exported Teachable Machine model. The `compile=False` argument is used because the model is required for inference only, not for further training.
+2. **Loading the labels** — `labels.txt` is read into a list, so that prediction index `0` corresponds to `dog` and index `1` corresponds to `cat`.
+3. **Preparing the input array** — the model expects a batch of shape `(1, 224, 224, 3)`: one RGB image of 224 × 224 pixels.
+4. **Preprocessing each image**:
+   - The image is opened and converted to RGB.
+   - It is resized and center-cropped to **224 × 224** pixels using high-quality LANCZOS resampling.
+   - Pixel values are **normalized** from the range `[0, 255]` to `[-1, 1]`, matching the normalization applied by Teachable Machine during training.
+5. **Prediction** — `model.predict(data)` returns a probability for each class, and `np.argmax` selects the class with the highest probability.
+6. **Output** — the predicted class name and its confidence score are printed.
 
 ---
 
-## ▶️ Step 4 — Running the Script and Output
+## Step 4: Execution and Results
 
-Run the script from the project folder:
+The script is executed from the project directory:
 
 ```bash
 python Training.py
 ```
 
-The model classified both test images correctly. Example output:
+The model classified both test images correctly:
 
 ```
 Class: cat
-Confidence Score: 0.99
+Confidence Score: 0.99964356
 Class: dog
-Confidence Score: 0.99
+Confidence Score: 0.9879181
 ```
 
-*(The exact confidence scores from the real run are shown in the screenshot below.)*
+The following screenshot shows the script execution and the prediction output:
 
-<!-- ⬇️ 📸 UPLOAD YOUR OUTPUT SCREENSHOT HERE — replace the image path below ⬇️ -->
-![Prediction output — class and confidence score](PUT-OUTPUT-SCREENSHOT-HERE.png)
+![Script execution and prediction output](prediction_output.png)
 
 ---
 
-## ✅ Summary
+## Summary
 
 | Requirement | Status |
 |-------------|--------|
-| Train an image recognition model with Teachable Machine (≥ 2 classes) | ✔️ Done — `dog` and `cat` |
-| Evaluate the model | ✔️ Done — tested in the Preview panel and with unseen test images |
-| Download the model in TensorFlow → Keras format | ✔️ Done — `keras_model.h5` + `labels.txt` |
-| Python script that loads the model and predicts an input image's class | ✔️ Done — `Training.py` |
-| Submit script, exported model files, and output screenshot | ✔️ All included in this repository |
+| Train an image recognition model with Teachable Machine (at least two classes) | Completed — `dog` and `cat` |
+| Evaluate the model | Completed — tested in the Preview panel with unseen images |
+| Download the model in TensorFlow (Keras) format | Completed — `keras_model.h5` and `labels.txt` |
+| Write a Python script that loads the model and predicts the class of an input image | Completed — `Training.py` |
+| Submit the script, the exported model files, and a screenshot of the output | Completed — all files are included in this repository |
